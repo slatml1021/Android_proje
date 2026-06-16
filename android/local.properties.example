@@ -1,0 +1,6 @@
+# Android SDK path (Android Studio usually creates this automatically)
+sdk.dir=/path/to/Android/sdk
+
+# Optional: override Firebase auto-detected key for Google Maps
+# Enable "Maps SDK for Android" in the same Google Cloud project first.
+# GOOGLE_MAPS_API_KEY=your_maps_api_key_here

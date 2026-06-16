@@ -1,4 +1,7 @@
 {
   "name": "AndroidFinal",
-  "displayName": "AndroidFinal"
+  "plugins": [
+    "expo-asset",
+    "expo-sqlite"
+  ]
 }

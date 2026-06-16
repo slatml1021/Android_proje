@@ -1,6 +1,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: "com.google.gms.google-services"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -72,6 +73,37 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+def getGoogleMapsApiKey() {
+    def localProperties = new Properties()
+    def localPropertiesFile = rootProject.file('local.properties')
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.withInputStream { localProperties.load(it) }
+    }
+
+    def keyFromLocal = localProperties.getProperty('GOOGLE_MAPS_API_KEY')
+    if (keyFromLocal) {
+        return keyFromLocal
+    }
+
+    def keyFromGradle = project.findProperty('GOOGLE_MAPS_API_KEY')
+    if (keyFromGradle) {
+        return keyFromGradle
+    }
+
+    def googleServicesFile = file('google-services.json')
+    if (googleServicesFile.exists()) {
+        def googleServices = new groovy.json.JsonSlurper().parse(googleServicesFile)
+        def firebaseKey = googleServices?.client?.find {
+            it?.client_info?.android_client_info?.package_name == 'com.androidfinal'
+        }?.api_key?.getAt(0)?.current_key
+        if (firebaseKey) {
+            return firebaseKey
+        }
+    }
+
+    return 'YOUR_GOOGLE_MAPS_API_KEY'
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -84,6 +116,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        manifestPlaceholders = [googleMapsApiKey: getGoogleMapsApiKey()]
     }
     signingConfigs {
         debug {
