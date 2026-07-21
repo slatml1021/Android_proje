@@ -4,6 +4,10 @@
 
 Gelir, harcama, bütçe ve planlanmış ödeme bilgilerini tek yerden yönetmeyi sağlayan React Native tabanlı mobil uygulama.
 
+## Ekran Görüntüsü / Screenshot
+
+![Smart Expense Planning dashboard preview](docs/screenshots/dashboard-preview.png)
+
 ## Özellikler
 
 - Gelir ve harcama kayıtlarını yönetme
